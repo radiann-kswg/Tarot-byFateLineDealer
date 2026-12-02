@@ -1,8 +1,9 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 import render_spread
 import shuffle
@@ -72,6 +73,33 @@ class RenderSpreadTests(unittest.TestCase):
         self.assertTrue(fitted.endswith("…"))
         # 収まる文字列はそのまま返す
         self.assertEqual("短い題", render_spread._fit("短い題", font, 600))
+
+    def test_hexagram_legend_keeps_orientation_tags_inside_their_columns(self):
+        cards = self.cards_for("hexagram")
+        cards[4].update(card="ペンタクルの2", image=shuffle.image_path("ペンタクルの2"))
+        cards[5].update(card="ワンドの8", image=shuffle.image_path("ワンドの8"))
+        legend_text = {}
+        draw_text = ImageDraw.ImageDraw.text
+
+        def record(draw, xy, text, **kwargs):
+            if text.startswith(("⑤ ", "⑥ ")) or text in ("（正位置）", "（逆位置）"):
+                legend_text[xy[1], text] = draw.textbbox(xy, text, font=kwargs["font"])
+            return draw_text(draw, xy, text, **kwargs)
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output = Path(temp_dir) / "hexagram.png"
+            with patch.object(ImageDraw.ImageDraw, "text", record):
+                render_spread.render(cards, "hexagram", "", output, self.root)
+            with Image.open(output) as image:
+                canvas_width = image.width
+
+        row_y, left_label = next(key for key in legend_text if key[1].startswith("⑤ "))
+        right_label = next(text for y, text in legend_text if y == row_y and text.startswith("⑥ "))
+        left_tag = legend_text[row_y, "（正位置）"]
+        right_tag = legend_text[row_y, "（逆位置）"]
+        self.assertLess(legend_text[row_y, left_label][2], left_tag[0])
+        self.assertLess(left_tag[2], legend_text[row_y, right_label][0])
+        self.assertLess(right_tag[2], canvas_width)
 
     def test_two_card_layout(self):
         """2枚引きも陣形画像にできること（Misskey 向けの仕様変更）。"""
