@@ -25,7 +25,11 @@ Tarot-byFateLineDealer/
 ├── procedures/
 │   ├── reading-procedure.md       … 舞の占い手順
 │   ├── shuffle.py                 … 乱数で公正にカードを引くスクリプト
-│   └── render_spread.py           … 引いたカードを陣形のまま1枚に合成する
+│   ├── render_spread.py           … 引いたカードを陣形のまま1枚に合成する
+│   └── build_skills.py            … 外部配布用スキルを正本から生成する
+├── plugins/tarot-by-fateline-dealer/ … 外部配布用のスキル2本（Claude Code・Codex 兼用プラグイン）
+├── .claude-plugin/marketplace.json … 上記の Claude Code 用マーケットプレイス
+├── .agents/plugins/marketplace.json … 上記の Codex 用マーケットプレイス
 ├── bot/                           … Misskey Bot（4つ目の入口・実行時に正本を読む）
 └── readings/                      … 占い結果の保存先（任意）
 ```
@@ -46,6 +50,31 @@ python3 procedures/render_spread.py --draw --spread celtic \
   --json-out readings/celtic.json --title "ケルト十字 — （相談テーマ）" \
   --out readings/celtic.png
 ```
+
+## 外部でスキルとして使う
+
+この執務室を開いていなくても占えるように、自己完結のスキル2本を
+[`plugins/tarot-by-fateline-dealer/`](plugins/tarot-by-fateline-dealer/) に用意しています。
+
+| スキル | 中身 |
+| --- | --- |
+| `tarot-reading` | 占いそのもの（中立の口調）。抽選・陣形画像の合成・資料・カード画像78枚を同梱 |
+| `nishikino-mai` | 錦野舞として話すペルソナ。占うときは `tarot-reading` の手順と原則に従う |
+
+| 使う場所 | 入れ方 |
+| --- | --- |
+| Claude Code | `/plugin marketplace add radiann-kswg/Tarot-byFateLineDealer` → `/plugin install tarot-by-fateline-dealer@tarot-by-fateline-dealer` |
+| Codex（CLI・アプリ） | `codex plugin marketplace add radiann-kswg/Tarot-byFateLineDealer` → `codex plugin add tarot-by-fateline-dealer@tarot-by-fateline-dealer` |
+| Muse Code（Meta） | `python3 procedures/build_skills.py --install agents` で `~/.agents/skills/` に入れる。検出は `muse skills list` で確認できる |
+| claude.ai・Claude Desktop | `python3 procedures/build_skills.py --zip` で `exports/skills/` にできる2つの zip を、設定のスキル画面（Settings → Capabilities → Skills）からアップロード |
+| Claude Code（プラグインを使わない場合） | `python3 procedures/build_skills.py --install claude`（`~/.claude/skills/` に入る） |
+
+- Codex で `develop` を使う場合は、登録先を `radiann-kswg/Tarot-byFateLineDealer@develop` にしてください。
+  ローカルの変更を試す場合は、各ホストの `marketplace add` にクローンの絶対パスを渡せます。
+- Codex では新しいチャットで `$tarot-reading`（占い）または `$nishikino-mai`（舞への相談）を指定できます。
+- `--install` と `--zip` は配布時点の写しを渡すので、スキルを更新したら入れ直してください（claude.ai は再アップロード）。
+- スキルの中身の大半は正本の**写し**です。正本を変えたら `python3 procedures/build_skills.py` で作り直してください
+  （`procedures/test_build_skills.py` が食い違いを検出します）。詳しくは [`AGENTS.md`](AGENTS.md) §5。
 
 ## Misskey Bot として動かす
 

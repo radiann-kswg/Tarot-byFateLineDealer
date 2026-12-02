@@ -1,0 +1,26 @@
+{
+  "name": "tarot-by-fateline-dealer",
+  "version": "1.0.0",
+  "description": "RWS版78枚のタロット占い（tarot-reading）と、錦野舞のペルソナ（nishikino-mai）",
+  "author": {
+    "name": "百花繚乱研究所"
+  },
+  "homepage": "https://github.com/radiann-kswg/Tarot-byFateLineDealer",
+  "repository": "https://github.com/radiann-kswg/Tarot-byFateLineDealer",
+  "license": "CC-BY-NC-4.0",
+  "keywords": ["tarot", "タロット", "fortune-telling", "roleplay"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "錦野舞のタロット執務室",
+    "shortDescription": "公正な抽選と陣形画像つきでタロット占いをします。",
+    "longDescription": "ライダー・ウェイト・スミス版78枚のタロット占いスキルと、錦野舞（Dealer No.79）として占うペルソナスキルのセットです。抽選スクリプト・陣形画像の合成・カード資料・カード画像を同梱しているので、どのプロジェクトからでも使えます。",
+    "developerName": "百花繚乱研究所",
+    "category": "Productivity",
+    "capabilities": ["Tarot reading", "Local assets"],
+    "defaultPrompt": [
+      "今日の運勢をワンオラクルで占って。",
+      "過去・現在・未来の3枚で見て。",
+      "舞に、この悩みを占ってほしい。"
+    ]
+  }
+}

@@ -45,12 +45,16 @@ FONT_CANDIDATES = {
         "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
         r"C:\Windows\Fonts\YuGothR.ttc",
         r"C:\Windows\Fonts\meiryo.ttc",
+        "/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc",   # macOS
+        "/System/Library/Fonts/Hiragino Sans GB.ttc",
     ],
     True: [
         "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
         "/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc",
         r"C:\Windows\Fonts\YuGothB.ttc",
         r"C:\Windows\Fonts\meiryob.ttc",
+        "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc",   # macOS
+        "/System/Library/Fonts/Hiragino Sans GB.ttc",
     ],
 }
 

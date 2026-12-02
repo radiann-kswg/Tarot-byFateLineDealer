@@ -1,0 +1,16 @@
+{
+  "name": "tarot-by-fateline-dealer",
+  "owner": {
+    "name": "百花繚乱研究所"
+  },
+  "metadata": {
+    "description": "錦野舞のタロット執務室のスキル配布用マーケットプレイス"
+  },
+  "plugins": [
+    {
+      "name": "tarot-by-fateline-dealer",
+      "source": "./plugins/tarot-by-fateline-dealer",
+      "description": "RWS版78枚のタロット占い（tarot-reading）と、錦野舞のペルソナ（nishikino-mai）"
+    }
+  ]
+}

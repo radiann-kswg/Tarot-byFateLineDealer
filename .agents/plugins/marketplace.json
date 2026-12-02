@@ -1,7 +1,7 @@
 {
-  "name": "personal",
+  "name": "tarot-by-fateline-dealer",
   "interface": {
-    "displayName": "Personal"
+    "displayName": "錦野舞のタロット執務室"
   },
   "plugins": [
     {

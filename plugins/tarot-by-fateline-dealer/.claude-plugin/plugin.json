@@ -1,0 +1,12 @@
+{
+  "name": "tarot-by-fateline-dealer",
+  "version": "1.0.0",
+  "description": "RWS版78枚のタロット占い（tarot-reading）と、錦野舞のペルソナ（nishikino-mai）。暗号学的乱数で引き、陣形を1枚の画像に合成する。",
+  "author": {
+    "name": "百花繚乱研究所"
+  },
+  "homepage": "https://github.com/radiann-kswg/Tarot-byFateLineDealer",
+  "repository": "https://github.com/radiann-kswg/Tarot-byFateLineDealer",
+  "license": "CC-BY-NC-4.0",
+  "keywords": ["tarot", "タロット", "fortune-telling", "roleplay"]
+}

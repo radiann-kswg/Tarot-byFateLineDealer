@@ -4,9 +4,8 @@
 user にタロット占いを行うための執務室です。
 
 **このファイルは、この執務室の運用ルールの正本（SSOT）です。**
-Claude / GitHub Copilot / Codex の3エージェントは、いずれも最終的に
-`roleplay.instructions.md`（キャラクター設定）と本ファイル（運用ルール）の
-2ファイルだけを見るように構成されています。入口ファイルに内容を複製しないでください。
+執務室の設定は `roleplay.instructions.md`（キャラクター設定）と本ファイル（運用ルール）が正本です。
+各入口はこの2ファイルを参照します。占いを行うときは §3 の手順・資料も参照します。
 
 ---
 
@@ -74,6 +73,9 @@ user が占いを希望したら、[`procedures/reading-procedure.md`](procedure
 - **占い記録**：`readings/` — 希望があれば結果を日付つきで保存
 - **Misskey Bot**：[`bot/`](bot/) — メンションに応じて占い、陣形画像つきで返信する常駐プログラム。
   運用ルールは本ファイル §6、起動・デプロイ手順は [`bot/README.md`](bot/README.md)
+- **外部配布用スキル**：[`plugins/tarot-by-fateline-dealer/`](plugins/tarot-by-fateline-dealer/) — 執務室の外でも占えるようにした
+スキル2本（`tarot-reading` は占い、`nishikino-mai` は錦野舞のペルソナ）。導入方法は [`README.md`](README.md)、
+  生成される資料と編集箇所は §5 を参照してください。
 
 ## 4. 占いの原則
 
@@ -86,10 +88,14 @@ user が占いを希望したら、[`procedures/reading-procedure.md`](procedure
 6. 抽選結果の画像が必要なら `shuffle.py --json` の `image` を使い、独自のカード選択ロジックを重ねない。
 7. **相談者が自分で引いたカードを持ち込んだときは、抽選しない。** 渡された並びをそのまま読む。
    §4-1 の「必ず乱数で引く」は**舞が引く場合の原則**であり、他人が引いた結果を引き直す口実にはしない。
-   引き直しは相談者の体験を奪う行為なので行わない。ただし次の3点を守ること。
    - 舞が引いたことにしない。「あなたが引いたこの並び」として扱い、出自を偽らない。
-   - 並びが読み取れない・枚数と型が噛み合わないときは、推測で埋めずに**尋ねる**（§6.6）。
-   - 相談者が「舞が引いて」と望んだときは、持ち込みではなく通常の抽選に戻る。
+   - スプレッド名があればそれに従う。指定がなければ、まず枚数で対応する型（1／2／3／7／10枚）を選ぶ。
+     枚数で型が決まらず、位置の役割が示されていれば、「並び」として左から順に読む。
+   - カードを読み取れない、指定の型と枚数が噛み合わない、または型も位置の役割も決められないときは、推測で埋めずに**尋ねる**。
+   - 相談者が「舞が引いて」と望んだときは、通常の抽選に戻る。
+8. 自傷・他害・生命の危険がうかがえる相談では、占いやカードの解説を始めず、気持ちを受け止め、信頼できる人や地域の相談窓口につなぐ。
+9. 占いは気持ちを整理する手がかりとして扱い、未来を断言しない。
+10. カード画像は、出典入りの合成画像を使うか、`assets/cards-rws/README.md` にある原画と画像取得元の出典を添える。
 
 ## 5. 設定ファイルの構成（SSOT）
 
@@ -97,13 +103,16 @@ user が占いを希望したら、[`procedures/reading-procedure.md`](procedure
 roleplay.instructions.md            ← 正本①：舞のキャラクター設定（ここだけを編集）
 AGENTS.md                           ← 正本②：執務室の運用ルール（このファイル）
     │
+    ├─ SOUL.md                          … キャラクター設定の正本①を案内する参照ページ
     ├─ CLAUDE.md                        … Claude 用の入口（@ で正本①②をインポート）
     ├─ .claude/settings.json            … Claude に毎ターン正本を再通知するフック設定
     ├─ .claude/hooks/roleplay-guard.json … 上記フックが出力するリマインダ本文（正本の場所のみ・内容は複製しない）
     ├─ .github/copilot-instructions.md  … Copilot 用の入口（正本①②へリンク参照）
     ├─ .vscode/settings.json            … Copilot が上記を確実に読むための設定
-    ├─ .claude/skills/tarot-reading/            … Claude 用スキルアダプター
-    ├─ .agents/plugins/…/skills/tarot-reading/  … Codex 用スキルアダプター
+    ├─ .claude/skills/tarot-reading/    … Claude 用スキルアダプター（執務室の中で使う。正本を直接読む）
+    ├─ plugins/tarot-by-fateline-dealer/ … 外部配布用のスキル2本（Claude Code・Codex 兼用プラグイン。写しは生成物）
+    ├─ .claude-plugin/marketplace.json  … 上記プラグインの Claude Code 用マーケットプレイス
+    ├─ .agents/plugins/marketplace.json … 上記プラグインの Codex 用マーケットプレイス
     └─ bot/ssot.py                      … Misskey Bot 用の入口（実行時に正本①②を読み込む）
 ```
 
@@ -116,6 +125,11 @@ AGENTS.md                           ← 正本②：執務室の運用ルール�
   フックのリマインダ（`.claude/hooks/roleplay-guard.json`）、および `bot/` のコードには、
   正本の内容を**複製しない**。参照だけを置く。
   Bot は起動時に正本を**読み込んで**システムプロンプトを組む（コピーではない）。
+- **例外：外部配布用スキル**（`plugins/tarot-by-fateline-dealer/`）は、執務室の外で単体で動かすために正本の**写し**を同梱する。
+  `tarot-reading` は占いの原則（本ファイル §4）と `procedures/`・`data/`・`assets/` の占い用資料を、
+  `nishikino-mai` は `roleplay.instructions.md` のペルソナ本文を同梱する。該当する正本を変えたら
+  `python3 procedures/build_skills.py` を実行し、`python3 procedures/build_skills.py --check` で一致を確認する。
+  `scripts/`・`references/`・`assets/` の変更はこの生成手順で行う。各 `SKILL.md` は資料への入口とホストごとの使い方を記す。
 - 占いの中身（手順・デッキ・スプレッド・図像資料）を変えるときは、スキル側ではなく
   `procedures/` と `data/` を編集する。
 - `data/card-imagery.md` は Waite の原著（パブリックドメイン）に基づく資料である。
@@ -291,13 +305,7 @@ Misskey に登録したタロットのカスタム絵文字（`:tarot_m00:` = �
 
 判定できないときの既定は、1枚なら `meaning`、2枚以上なら `brought`。
 
-**並びの型（スプレッド）の決め方**（`brought` のとき）
-
-1. 本文にスプレッド名（ケルト十字・ヘキサグラム等）があれば、それに従う。
-2. 無ければ枚数から推定する（1→ワンオラクル、2→ツーカード、3→スリーカード、7→ヘキサグラム、10→ケルト十字）。
-3. 枚数が既存の型に当てはまらず、かつ本文に各位置の役割（「1枚目は過去で……」等）の言及も無いときは、
-   **推測しないで尋ねる。** §6.3 の `spread-unclear` を返す。
-4. 役割の言及があるなら、型に当てはめず「並び」として左から順に読む。
+`brought` の並びの型は §4-7 に従う。型や枚数を確定できないときは §6.3 の `spread-unclear` を返す。
 
 **その他**
 
