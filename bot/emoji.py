@@ -70,7 +70,7 @@ _ROLE_HINTS = (
     "①", "②", "③", "④", "⑤",
 )
 
-# 枚数から推定できる型（AGENTS.md §6.6-2）。枚数の正本は shuffle.SPREAD_COUNTS。
+# 枚数から推定できる型（AGENTS.md §4-7）。枚数の正本は shuffle.SPREAD_COUNTS。
 _COUNT_TO_SPREAD = {count: spread for spread, count in shuffle.SPREAD_COUNTS.items()}
 
 # 型が決まらないときに使う「並び」レイアウト（procedures/render_spread.py の line）
@@ -192,7 +192,7 @@ def _mentions_keyword(text: str, keyword: str) -> bool:
 
 
 def infer_spread(text: str, card_count: int) -> tuple[str | None, str]:
-    """持ち込みの並びをどう読むか決める（AGENTS.md §6.6 の1〜4）。
+    """持ち込みの並びをどう読むか決める（AGENTS.md §4-7）。
 
     Returns:
         (スプレッド名 or None, 決めた理由のラベル)

@@ -45,12 +45,16 @@ FONT_CANDIDATES = {
         "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
         r"C:\Windows\Fonts\YuGothR.ttc",
         r"C:\Windows\Fonts\meiryo.ttc",
+        "/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc",   # macOS
+        "/System/Library/Fonts/Hiragino Sans GB.ttc",
     ],
     True: [
         "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
         "/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc",
         r"C:\Windows\Fonts\YuGothB.ttc",
         r"C:\Windows\Fonts\meiryob.ttc",
+        "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc",   # macOS
+        "/System/Library/Fonts/Hiragino Sans GB.ttc",
     ],
 }
 
@@ -228,7 +232,24 @@ def render(cards, spread, title, out_path, root):
 
     margin = 60
     title_h = 92
-    legend_rows = (len(cards) + 1) // 2
+    legend_font = _font(21)
+    meanings = POSITION_MEANINGS.get(spread, {})
+    legend_entries = []
+    legend_entry_w = 0
+    for pos, card in sorted(by_pos.items()):
+        mark = CIRCLED.get(pos, str(pos))
+        meaning = meanings.get(pos)
+        label = f"{mark} {meaning}：{card['card']}" if meaning else f"{mark} {card['card']}"
+        reversed_ = card["orientation"].startswith("逆")
+        tag = "（逆位置）" if reversed_ else "（正位置）"
+        tag_offset = legend_font.getbbox(label)[2] + 6
+        legend_entry_w = max(legend_entry_w, tag_offset + legend_font.getbbox(tag)[2])
+        legend_entries.append((label, tag_offset, tag, REVERSED_TAG if reversed_ else SUBTEXT))
+
+    legend_columns = min(2, len(legend_entries))
+    legend_gutter = 24 if legend_columns == 2 else 0
+    legend_w = legend_entry_w * legend_columns + legend_gutter
+    legend_rows = (len(legend_entries) + legend_columns - 1) // legend_columns
     legend_h = 40 + legend_rows * 40 + 30
 
     # 出典表記フッター（画像単体で出典が完結するように必ず入れる）
@@ -238,8 +259,7 @@ def render(cards, spread, title, out_path, root):
 
     field_w = maxx - minx
     field_h = maxy - miny
-    W = int(field_w + margin * 2)
-    W = max(W, 1000, int(attribution_w + margin * 2))  # 出典表記が切れない幅を確保
+    W = max(1000, int(max(field_w, attribution_w, legend_w) + margin * 2))
     H = int(title_h + field_h + margin + legend_h + attribution_h)
 
     canvas = Image.new("RGBA", (W, H), BG + (255,))
@@ -277,24 +297,13 @@ def render(cards, spread, title, out_path, root):
     lf = _font(22, bold=True)
     d.text((margin, ly), "── 陣形と結果 ──", fill=SUBTEXT, font=lf)
     ly += 40
-    ef = _font(21)
-    meanings = POSITION_MEANINGS.get(spread, {})
-    col_w = (W - margin * 2) // 2
-    for idx, pos in enumerate(sorted(by_pos)):
-        c = by_pos[pos]
-        col = idx % 2
-        row = idx // 2
-        x = margin + col * col_w
+    col_w = (W - margin * 2 - legend_gutter) // legend_columns
+    for idx, (label, tag_offset, tag, tag_color) in enumerate(legend_entries):
+        row, col = divmod(idx, legend_columns)
+        x = margin + col * (col_w + legend_gutter)
         y = ly + row * 40
-        mark = CIRCLED.get(pos, str(pos))
-        meaning = meanings.get(pos, "")
-        reversed_ = c["orientation"].startswith("逆")
-        label = f"{mark} {meaning}：{c['card']}" if meaning else f"{mark} {c['card']}"
-        d.text((x, y), label, fill=TEXT, font=ef)
-        tb = d.textbbox((x, y), label, font=ef)
-        tag = "（逆位置）" if reversed_ else "（正位置）"
-        d.text((tb[2] + 6, y), tag,
-               fill=REVERSED_TAG if reversed_ else SUBTEXT, font=ef)
+        d.text((x, y), label, fill=TEXT, font=legend_font)
+        d.text((x + tag_offset, y), tag, fill=tag_color, font=legend_font)
 
     # 出典表記（権利表記＝作者管理領域。文言は ATTRIBUTION_LINES を参照）
     ay = ly + legend_rows * 40 + 16
@@ -311,7 +320,7 @@ def render(cards, spread, title, out_path, root):
 def main():
     p = argparse.ArgumentParser(description="スプレッドを陣形画像に合成する")
     p.add_argument("--spread", default="celtic",
-                   choices=list(shuffle.SPREAD_COUNTS))  # 枚数の正本は shuffle.py
+                   choices=[*shuffle.SPREAD_COUNTS, "line"])  # 枚数の正本は shuffle.py
     p.add_argument("--json", help="shuffle.py --json の出力ファイル（省略時は標準入力）")
     p.add_argument("--draw", action="store_true",
                    help="shuffle.py と同じ抽選処理でカードを引き、そのまま描画する")
@@ -327,6 +336,8 @@ def main():
 
     if args.draw and args.json:
         p.error("--draw と --json は同時に指定できません")
+    if args.draw and args.spread == "line":
+        p.error("line は確定したカードの並びを --json または標準入力で渡してください")
     if args.draw:
         picks = shuffle.draw(shuffle.SPREAD_COUNTS[args.spread], args.upright_only)
         cards = [
