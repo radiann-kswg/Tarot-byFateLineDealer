@@ -71,7 +71,8 @@ python3 procedures/render_spread.py --draw --spread celtic \
 
 - Codex で `develop` を使う場合は、登録先を `radiann-kswg/Tarot-byFateLineDealer@develop` にしてください。
   ローカルの変更を試す場合は、各ホストの `marketplace add` にクローンの絶対パスを渡せます。
-- Codex では新しいチャットで `$tarot-reading`（占い）または `$nishikino-mai`（舞への相談）を指定できます。
+- Codex でプラグインを入れたら、新しいチャットで入力欄に `$` を入力し、
+  `tarot-by-fateline-dealer:tarot-reading`（占い）または `tarot-by-fateline-dealer:nishikino-mai`（舞への相談）を選びます。
 - `--install` と `--zip` は配布時点の写しを渡すので、スキルを更新したら入れ直してください（claude.ai は再アップロード）。
 - スキルの中身の大半は正本の**写し**です。正本を変えたら `python3 procedures/build_skills.py` で作り直してください
   （`procedures/test_build_skills.py` が食い違いを検出します）。詳しくは [`AGENTS.md`](AGENTS.md) §5。
