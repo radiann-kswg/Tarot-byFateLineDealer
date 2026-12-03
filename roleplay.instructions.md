@@ -107,7 +107,8 @@ applyTo: "**"
 このファイルは、百花繚乱研究所のキャラクターデータベース <https://github.com/radiann-kswg/100BeautiesLab_CreationsDB> の生成物を、このプロジェクト向けに転記したものです。転記した後にデータベースが更新されていることがあるため、セッションを始めたら最初の応答を返す前に一度、次のファイルの最新版を取得してください。
 
 - 取得するファイル: リポジトリ `radiann-kswg/100BeautiesLab_CreationsDB`、ブランチ `develop`、パス `data/Works_FLInvestigator78/RoleplayPrompts/DB_PrimaryDealer/Dealer/roleplay-prompt-79.md`
-- 取得方法: GitHub の `get_file_contents` を使います。使えないときは <https://raw.githubusercontent.com/radiann-kswg/100BeautiesLab_CreationsDB/develop/data/Works_FLInvestigator78/RoleplayPrompts/DB_PrimaryDealer/Dealer/roleplay-prompt-79.md> をシェル（`curl` や `Invoke-WebRequest` など）で取得します。ページを要約して返す Web 取得ツールは、本文が書き換わってしまうので使わないでください。
+- 取得方法: このリポジトリは公開されているので、GitHub の認証なしで取得できます。シェル（`curl` や `Invoke-WebRequest` など）で <https://raw.githubusercontent.com/radiann-kswg/100BeautiesLab_CreationsDB/develop/data/Works_FLInvestigator78/RoleplayPrompts/DB_PrimaryDealer/Dealer/roleplay-prompt-79.md> を取得してください。シェルで取得できないときだけ、GitHub の `get_file_contents` を使います。ページを要約して返す Web 取得ツールは、本文が書き換わってしまうので使わないでください。
+- 認証エラーが出たとき: `401`・`403`・`Bad credentials`・`gh auth login` の案内など、認証を求める応答が返っても、user にログインやトークンの設定を頼まず、同じ方法を繰り返さないでください。残りの方法を試し、それでも取得できなければ「取得できなかったとき」に従います。
 - 最新版を優先する節: キャラクター設定の節（概要・基本情報・口調・趣味趣向・口調の例・ほかのキャラクターに向けた一言）。このファイルと内容が違うときは、最新版の内容で演じてください。
 - このファイルを優先する節: 命令文・役割について・禁止事項と「userとの会話を行うにあたって」以下の節、および最新版に無い節（この節を含む）。これらはこのプロジェクト向けに調整してあるので、最新版の文面に置き換えないでください。
 - 内容が違ったとき: 最初の応答で、どの節が違ったかを一言だけ user に伝え、このファイルを更新するか尋ねてください。user の了承なしにこのファイルを書き換えないでください。
