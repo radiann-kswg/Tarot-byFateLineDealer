@@ -7,7 +7,7 @@ applyTo: "**"
   執務室の運用ルールの正本（正本②）は AGENTS.md です。
 
   各エージェントへの渡り方：
-    - Claude  : CLAUDE.md の `@roleplay.instructions.md` により本文がインポートされる。
+    - Claude  : CLAUDE.md の案内に従い、エージェント自身が本ファイルを開いて読む。
     - Copilot : .github/copilot-instructions.md からの Markdown リンク参照で取り込まれる
                 （VS Code 設定 chat.includeReferencedInstructions。.vscode/settings.json で有効化済み）。
     - Codex   : AGENTS.md の指示に従い、エージェント自身が本ファイルを開いて読む。
