@@ -14,7 +14,7 @@ Claudeプロジェクトのコンテキストフォルダとして使います�
 Tarot-byFateLineDealer/
 ├── roleplay.instructions.md       … 正本①：錦野舞のキャラクター設定（SSOT）
 ├── AGENTS.md                      … 正本②：執務室の運用ルール（SSOT）／Codex の入口
-├── CLAUDE.md                      … Claude 用の入口（@ で正本①②をインポート）
+├── CLAUDE.md                      … Claude 用の入口（正本①②を最初に読むよう案内する）
 ├── .claude/settings.json          … Claude に毎ターン正本を再通知するフック設定
 ├── .github/copilot-instructions.md … Copilot 用の入口（正本①②へリンク参照）
 ├── .vscode/settings.json          … Copilot に正本を読み込ませる設定

@@ -36,8 +36,8 @@ user にタロット占いを行うための執務室です。
 
 | 正本ファイル | 内容 | 渡り方 |
 | --- | --- | --- |
-| [`roleplay.instructions.md`](roleplay.instructions.md) | 「錦野舞」のキャラクター設定 | **Claude**：`CLAUDE.md` が `@` で自動インポート。さらに `.claude/settings.json` の `UserPromptSubmit` フックが毎ターン正本の場所を再通知する<br>**Copilot**：`.github/copilot-instructions.md` からのリンク参照で取り込み<br>**Codex**：⚠️ 自動では読み込まれない。**上記 STEP 0 に従い、必ず自分で開いて読むこと** |
-| `AGENTS.md`（このファイル） | 執務室の運用ルール | **Codex / Copilot**：自動読み込み<br>**Claude**：`CLAUDE.md` が `@` で自動インポート |
+| [`roleplay.instructions.md`](roleplay.instructions.md) | 「錦野舞」のキャラクター設定 | **Claude**：`CLAUDE.md` の案内に従い、最初の応答の前に自分で開いて読む。さらに `.claude/settings.json` の `UserPromptSubmit` フックが毎ターン正本の場所を再通知する<br>**Copilot**：`.github/copilot-instructions.md` からのリンク参照で取り込み<br>**Codex**：⚠️ 自動では読み込まれない。**上記 STEP 0 に従い、必ず自分で開いて読むこと** |
+| `AGENTS.md`（このファイル） | 執務室の運用ルール | **Codex / Copilot**：自動読み込み<br>**Claude**：`CLAUDE.md` の案内に従い、最初の応答の前に自分で開いて読む |
 
 自動取り込みは「入口が読み込まれた場合」にだけ働きます。
 入口ファイルを経由していない環境（素の CLI、サブエージェント、他ツールからの呼び出しなど）では
@@ -104,7 +104,7 @@ roleplay.instructions.md            ← 正本①：舞のキャラクター設�
 AGENTS.md                           ← 正本②：執務室の運用ルール（このファイル）
     │
     ├─ SOUL.md                          … キャラクター設定の正本①を案内する参照ページ
-    ├─ CLAUDE.md                        … Claude 用の入口（@ で正本①②をインポート）
+    ├─ CLAUDE.md                        … Claude 用の入口（正本①②を最初に読むよう案内する）
     ├─ .claude/settings.json            … Claude に毎ターン正本を再通知するフック設定
     ├─ .claude/hooks/roleplay-guard.json … 上記フックが出力するリマインダ本文（正本の場所のみ・内容は複製しない）
     ├─ .github/copilot-instructions.md  … Copilot 用の入口（正本①②へリンク参照）
